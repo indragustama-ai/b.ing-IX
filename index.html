@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Text Explorer: Discover The World Around Us</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navbar & Progress Bar -->
+  <header class="sticky-top bg-white shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light py-2">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-emerald d-flex align-items-center" href="#">
+          <i class="fa-solid fa-earth-asia fa-lg me-2 text-ocean"></i>
+          <span>Report Text Explorer</span>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <span id="nav-student-badge" class="badge bg-soft-green text-emerald d-none">
+            <i class="fa-solid fa-user-graduate me-1"></i> <span id="nav-student-name">Student</span>
+          </span>
+          <span class="badge bg-ocean text-white px-3 py-2 rounded-pill">
+            <i class="fa-solid fa-star text-warning me-1"></i> Score: <span id="live-score">0</span>
+          </span>
+        </div>
+      </div>
+    </nav>
+    <!-- Global Progress Bar -->
+    <div class="progress rounded-0" style="height: 6px;">
+      <div id="global-progress" class="progress-bar bg-gradient-nature" role="progressbar" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container my-4 my-md-5">
+
+    <!-- 1. HOME PAGE -->
+    <section id="sec-home" class="app-section active fade-in">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden hero-card">
+        <div class="row g-0 align-items-center">
+          <div class="col-lg-6 p-4 p-md-5">
+            <span class="badge bg-soft-blue text-ocean fw-semibold px-3 py-2 rounded-pill mb-3">
+              <i class="fa-solid fa-book-open me-1"></i> Bahasa Inggris • Kelas IX SMP/MTs
+            </span>
+            <h1 class="display-5 fw-extrabold text-dark-forest mb-3">
+              REPORT TEXT EXPLORER: <span class="text-ocean">DISCOVER THE WORLD AROUND US</span>
+            </h1>
+            <p class="lead text-muted mb-4">
+              Explore the wonders of Allah SWT's creation—from the majestic Komodo dragons to towering volcanoes—while mastering English Report Texts!
+            </p>
+            <div class="islamic-quote-box p-3 rounded-3 mb-4">
+              <p class="mb-0 small fst-italic text-dark-forest">
+                <i class="fa-solid fa-leaf text-emerald me-2"></i>
+                "Indeed, in the creation of the heavens and the earth and the alternation of the night and the day are signs for those of understanding." (QS. Ali 'Imran: 190)
+              </p>
+            </div>
+            <button onclick="navigateTo('sec-identity')" class="btn btn-emerald btn-lg px-5 py-3 rounded-pill fw-bold shadow-sm hover-lift">
+              START LEARNING <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+          </div>
+          <div class="col-lg-6 bg-soft-green text-center p-4 p-md-5">
+            <!-- SVG Illustration of Nature & Animals -->
+            <svg viewBox="0 0 500 400" class="img-fluid hero-illustration" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="250" cy="200" r="170" fill="#e0f2fe"/>
+              <!-- Sun -->
+              <circle cx="370" cy="95" r="35" fill="#fde047"/>
+              <!-- Volcano / Mountain -->
+              <polygon points="110,290 230,110 350,290" fill="#475569"/>
+              <polygon points="230,110 195,162 215,155 230,170 245,155 265,162" fill="#f8fafc"/>
+              <!-- Hills -->
+              <path d="M50,290 Q160,210 280,290 Z" fill="#10b981"/>
+              <path d="M210,290 Q340,200 450,290 Z" fill="#059669"/>
+              <!-- Base Ground -->
+              <rect x="40" y="285" width="420" height="25" rx="12" fill="#047857"/>
+              <!-- Trees -->
+              <rect x="115" y="245" width="10" height="40" fill="#78350f"/>
+              <circle cx="120" cy="235" r="22" fill="#34d399"/>
+              <rect x="385" y="240" width="12" height="45" fill="#78350f"/>
+              <circle cx="391" cy="228" r="26" fill="#10b981"/>
+              <!-- Magnifying Glass Icon -->
+              <circle cx="265" cy="225" r="45" fill="#ffffff" stroke="#0284c7" stroke-width="8" opacity="0.9"/>
+              <line x1="298" y1="258" x2="340" y2="300" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/>
+              <text x="265" y="233" font-family="Nunito, sans-serif" font-size="24" font-weight="bold" fill="#059669" text-anchor="middle">FACTS</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT IDENTITY -->
+    <section id="sec-identity" class="app-section d-none fade-in">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+            <div class="text-center mb-4">
+              <div class="icon-circle bg-soft-blue text-ocean mx-auto mb-3">
+                <i class="fa-solid fa-id-card fa-2x"></i>
+              </div>
+              <h2 class="fw-bold text-dark-forest">Explorer Identity</h2>
+              <p class="text-muted">Please fill in your details before starting your expedition.</p>
+            </div>
+            <form id="identity-form" onsubmit="handleIdentitySubmit(event)">
+              <div class="mb-3">
+                <label for="studentName" class="form-label fw-semibold">Student Full Name <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-solid fa-user text-emerald"></i></span>
+                  <input type="text" class="form-control form-control-lg" id="studentName" placeholder="e.g. Ahmad Fauzan" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="studentClass" class="form-label fw-semibold">Class <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-solid fa-chalkboard-user text-emerald"></i></span>
+                  <select class="form-select form-select-lg" id="studentClass" required>
+                    <option value="" selected disabled>Choose your class...</option>
+                    <option value="IX-A">IX-A</option>
+                    <option value="IX-B">IX-B</option>
+                    <option value="IX-C">IX-C</option>
+                    <option value="IX-D">IX-D</option>
+                    <option value="IX-E">IX-E</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-4">
+                <label for="attendanceNumber" class="form-label fw-semibold">Attendance Number (Nomor Absen) <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-solid fa-hashtag text-emerald"></i></span>
+                  <input type="number" class="form-control form-control-lg" id="attendanceNumber" min="1" max="50" placeholder="e.g. 12" required>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between">
+                <button type="button" onclick="navigateTo('sec-home')" class="btn btn-outline-secondary rounded-pill px-4">
+                  <i class="fa-solid fa-arrow-left me-1"></i> Back
+                </button>
+                <button type="submit" class="btn btn-emerald rounded-pill px-4 fw-bold">
+                  Continue <i class="fa-solid fa-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEARNING OBJECTIVES -->
+    <section id="sec-objectives" class="app-section d-none fade-in">
+      <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+        <div class="text-center mb-4">
+          <span class="badge bg-soft-green text-emerald px-3 py-2 rounded-pill mb-2">MISSION BRIEFING</span>
+          <h2 class="fw-bold text-dark-forest">Learning Objectives</h2>
+          <p class="text-muted">By the end of this interactive exploration, you will be able to:</p>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="objective-item p-3 rounded-3 border bg-light h-100 d-flex align-items-start gap-3">
+              <div class="badge bg-emerald rounded-circle p-3 fs-6">1</div>
+              <div>
+                <h6 class="fw-bold mb-1">Identify Specific Information</h6>
+                <p class="small text-muted mb-0">Locate detailed facts and specific information inside a report text accurately.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="objective-item p-3 rounded-3 border bg-light h-100 d-flex align-items-start gap-3">
+              <div class="badge bg-ocean rounded-circle p-3 fs-6">2</div>
+              <div>
+                <h6 class="fw-bold mb-1">Discover Important Facts</h6>
+                <p class="small text-muted mb-0">Extract scientific and factual evidence based on the reading passages.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="objective-item p-3 rounded-3 border bg-light h-100 d-flex align-items-start gap-3">
+              <div class="badge bg-emerald rounded-circle p-3 fs-6">3</div>
+              <div>
+                <h6 class="fw-bold mb-1">Identify Object Characteristics</h6>
+                <p class="small text-muted mb-0">Recognize habitat, physical appearance, diet, and behavior of natural phenomena or animals.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="objective-item p-3 rounded-3 border bg-light h-100 d-flex align-items-start gap-3">
+              <div class="badge bg-ocean rounded-circle p-3 fs-6">4</div>
+              <div>
+                <h6 class="fw-bold mb-1">Determine True & False Statements</h6>
+                <p class="small text-muted mb-0">Evaluate statements critically against explicit facts in the text.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="objective-item p-3 rounded-3 border bg-soft-blue d-flex align-items-center gap-3">
+              <div class="badge bg-dark-forest rounded-circle p-3 fs-6">5</div>
+              <div>
+                <h6 class="fw-bold mb-1">Answer Comprehension Questions Accurately</h6>
+                <p class="small text-dark mb-0">Master LOTS, MOTS, and HOTS questions while appreciating the greatness of Allah's creation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-3">
+          <button onclick="navigateTo('sec-identity')" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back
+          </button>
+          <button onclick="navigateTo('sec-material')" class="btn btn-emerald rounded-pill px-4 fw-bold">
+            Learn The Material <i class="fa-solid fa-book-open ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEARN THE MATERIAL -->
+    <section id="sec-material" class="app-section d-none fade-in">
+      <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+        <div class="text-center mb-4">
+          <span class="badge bg-soft-blue text-ocean px-3 py-2 rounded-pill mb-2">KNOWLEDGE BASE</span>
+          <h2 class="fw-bold text-dark-forest">Understanding Report Text</h2>
+          <p class="text-muted">Click each tab below to explore the concept of Report Text!</p>
+        </div>
+
+        <!-- Interactive Material Tabs -->
+        <ul class="nav nav-pills nav-fill gap-2 p-2 bg-light rounded-pill mb-4" id="materialTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill fw-bold" data-bs-toggle="pill" data-bs-target="#tab-def" type="button">
+              <i class="fa-solid fa-circle-info me-1"></i> Definition & Function
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill fw-bold" data-bs-toggle="pill" data-bs-target="#tab-struct" type="button">
+              <i class="fa-solid fa-sitemap me-1"></i> Generic Structure
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill fw-bold" data-bs-toggle="pill" data-bs-target="#tab-lang" type="button">
+              <i class="fa-solid fa-language me-1"></i> Language Features
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content p-3 border rounded-4 bg-white">
+          <!-- Tab 1: Definition & Social Function -->
+          <div class="tab-pane fade show active" id="tab-def">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 bg-soft-green h-100">
+                  <h4 class="fw-bold text-emerald"><i class="fa-solid fa-lightbulb me-2"></i>Definition</h4>
+                  <p class="mb-2">A <strong>Report Text</strong> is a text that presents factual information about something in general (such as animals, plants, natural phenomena, or social phenomena) as a result of systematic observation and analysis.</p>
+                  <div class="alert alert-light border-0 small mb-0">
+                    <strong>Note:</strong> Unlike Descriptive Text (which describes a <em>specific</em> object like "My Cat"), Report Text describes things <em>in general</em> (like "Cats").
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 bg-soft-blue h-100">
+                  <h4 class="fw-bold text-ocean"><i class="fa-solid fa-bullseye me-2"></i>Social Function</h4>
+                  <p class="mb-2">The social function of a Report Text is to <strong>describe the way things are</strong>, with reference to a range of natural, man-made, and social phenomena in our environment.</p>
+                  <p class="small text-muted mb-0">By studying scientific facts about nature, we also reflect on the wisdom and greatness of Allah SWT who created everything in perfect balance.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Generic Structure -->
+          <div class="tab-pane fade" id="tab-struct">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card border-emerald h-100 rounded-4">
+                  <div class="card-header bg-emerald text-white fw-bold">
+                    1. General Classification (Paragraph 1)
+                  </div>
+                  <div class="card-body">
+                    <p>Introduces the topic of the report in general. It usually includes:</p>
+                    <ul>
+                      <li>Definition or classification of the object.</li>
+                      <li>Scientific name (for animals/plants).</li>
+                      <li>General category.</li>
+                    </ul>
+                    <div class="p-2 bg-light rounded small">
+                      <em>Example: "The Komodo dragon (Varanus komodoensis) is the largest living species of lizard in the world."</em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card border-ocean h-100 rounded-4">
+                  <div class="card-header bg-ocean text-white fw-bold">
+                    2. Description (Paragraph 2, 3, etc.)
+                  </div>
+                  <div class="card-body">
+                    <p>Tells what the phenomenon under discussion is like in terms of:</p>
+                    <ul>
+                      <li>Parts & Physical appearance (size, weight, color).</li>
+                      <li>Habitat (where it lives).</li>
+                      <li>Habits, diet, behavior, or natural processes.</li>
+                    </ul>
+                    <div class="p-2 bg-light rounded small">
+                      <em>Example: "Adult Komodo dragons can grow up to 3 meters long and weigh around 70 kilograms."</em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Language Features -->
+          <div class="tab-pane fade" id="tab-lang">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 h-100">
+                  <h6 class="fw-bold text-emerald"><i class="fa-solid fa-clock me-2"></i>a. Simple Present Tense</h6>
+                  <p class="small mb-1">Used to state general truths and scientific facts.</p>
+                  <span class="badge bg-light text-dark border">Example: Orangutans <u>live</u> in tropical rainforests.</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 h-100">
+                  <h6 class="fw-bold text-ocean"><i class="fa-solid fa-layer-group me-2"></i>b. General Nouns</h6>
+                  <p class="small mb-1">Refers to an entire group or species, not an individual.</p>
+                  <span class="badge bg-light text-dark border">Example: <u>Volcanoes</u>, <u>Komodo dragons</u>, <u>Mammals</u>.</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 h-100">
+                  <h6 class="fw-bold text-emerald"><i class="fa-solid fa-microscope me-2"></i>c. Technical / Scientific Terms</h6>
+                  <p class="small mb-1">Vocabulary specific to science or the topic discussed.</p>
+                  <span class="badge bg-light text-dark border">Example: <u>Carnivores</u>, <u>magma</u>, <u>arboreal</u>, <u>eruption</u>.</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 h-100">
+                  <h6 class="fw-bold text-ocean"><i class="fa-solid fa-link me-2"></i>d. Relating Verbs (Linking Verbs)</h6>
+                  <p class="small mb-1">Verbs used to connect the subject with its description.</p>
+                  <span class="badge bg-light text-dark border">Example: <u>is</u>, <u>are</u>, <u>have</u>, <u>belong to</u>, <u>consist of</u>.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+          <button onclick="navigateTo('sec-objectives')" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back
+          </button>
+          <button onclick="navigateTo('sec-reading')" class="btn btn-emerald rounded-pill px-4 fw-bold">
+            Go to Reading Corner <i class="fa-solid fa-compass ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 & 6 & 7. READING CORNER + INTERACTIVE QUIZ + INSTANT FEEDBACK -->
+    <section id="sec-reading" class="app-section d-none fade-in">
+      <!-- Mission Selector Pills -->
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+        <button id="btn-mission-0" onclick="loadMission(0)" class="btn btn-emerald rounded-pill px-4 fw-bold mission-tab">
+          <i class="fa-solid fa-dragon me-1"></i> Text 1: Komodo Dragons <span id="badge-m0" class="badge bg-white text-emerald ms-1">0/5</span>
+        </button>
+        <button id="btn-mission-1" onclick="loadMission(1)" class="btn btn-outline-emerald rounded-pill px-4 fw-bold mission-tab">
+          <i class="fa-solid fa-paw me-1"></i> Text 2: Orangutans <span id="badge-m1" class="badge bg-secondary text-white ms-1">0/5</span>
+        </button>
+        <button id="btn-mission-2" onclick="loadMission(2)" class="btn btn-outline-emerald rounded-pill px-4 fw-bold mission-tab">
+          <i class="fa-solid fa-volcano me-1"></i> Text 3: Volcanoes <span id="badge-m2" class="badge bg-secondary text-white ms-1">0/5</span>
+        </button>
+      </div>
+
+      <div class="row g-4">
+        <!-- Left Column: Reading Passage -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-lg rounded-4 h-100">
+            <div id="reading-illustration" class="text-center p-4 bg-soft-green rounded-top-4">
+              <!-- Dynamic SVG Illustration injected by JS -->
+            </div>
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-soft-blue text-ocean" id="reading-tag">Fauna • Indonesia</span>
+                <span class="small text-muted"><i class="fa-solid fa-align-left me-1"></i> Report Text</span>
+              </div>
+              <h3 class="fw-bold text-dark-forest mb-3" id="reading-title">Title</h3>
+              <div id="reading-content" class="reading-text text-dark">
+                <!-- Dynamic Passage Content -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Quiz -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-lg rounded-4 h-100">
+            <div class="card-header bg-ocean text-white p-3 rounded-top-4 d-flex justify-content-between align-items-center">
+              <span class="fw-bold"><i class="fa-solid fa-circle-question me-2"></i>Comprehension Check</span>
+              <span class="badge bg-white text-ocean" id="quiz-progress-label">Question 1 of 5</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="mb-2">
+                  <span id="question-level-badge" class="badge bg-soft-green text-emerald">LOTS</span>
+                </div>
+                <h5 class="fw-bold mb-4" id="question-text">Question goes here?</h5>
+
+                <!-- Options Container -->
+                <div id="options-container" class="d-grid gap-2 mb-3">
+                  <!-- Dynamic Buttons A, B, C, D -->
+                </div>
+
+                <!-- Instant Feedback Box -->
+                <div id="feedback-box" class="alert d-none rounded-3 mt-3" role="alert">
+                  <h6 class="fw-bold mb-1" id="feedback-title"></h6>
+                  <p class="small mb-1" id="feedback-explanation"></p>
+                  <p class="small fw-semibold mb-0 fst-italic" id="feedback-motivation"></p>
+                </div>
+              </div>
+
+              <!-- Quiz Navigation -->
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-3">
+                <button id="btn-prev-q" onclick="prevQuestion()" class="btn btn-outline-secondary rounded-pill px-3">
+                  <i class="fa-solid fa-chevron-left me-1"></i> Prev
+                </button>
+                <button id="btn-next-q" onclick="nextQuestion()" class="btn btn-ocean rounded-pill px-4 fw-bold" disabled>
+                  Next <i class="fa-solid fa-chevron-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="d-flex justify-content-between align-items-center mt-4">
+        <button onclick="navigateTo('sec-material')" class="btn btn-outline-secondary rounded-pill px-4">
+          <i class="fa-solid fa-arrow-left me-1"></i> Back to Material
+        </button>
+        <button id="btn-finish-all" onclick="goToFinalScore()" class="btn btn-emerald btn-lg rounded-pill px-5 fw-bold shadow" disabled>
+          View Final Score <i class="fa-solid fa-trophy ms-2"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. FINAL SCORE -->
+    <section id="sec-score" class="app-section d-none fade-in">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 text-center">
+            <div class="icon-circle bg-soft-green text-emerald mx-auto mb-3" style="width: 80px; height: 80px;">
+              <i class="fa-solid fa-award fa-3x"></i>
+            </div>
+            <h2 class="fw-bold text-dark-forest mb-1">Mission Accomplished!</h2>
+            <p class="text-muted mb-4">Alhamdulillah! Here is your Report Text exploration summary:</p>
+
+            <!-- Student Info Summary -->
+            <div class="bg-light rounded-3 p-3 mb-4 d-flex justify-content-around flex-wrap gap-2">
+              <div><small class="text-muted d-block">Explorer Name</small><strong id="res-name">-</strong></div>
+              <div><small class="text-muted d-block">Class</small><strong id="res-class">-</strong></div>
+              <div><small class="text-muted d-block">Attendance No.</small><strong id="res-absen">-</strong></div>
+            </div>
+
+            <!-- Score Circle -->
+            <div class="score-display mx-auto mb-4">
+              <div class="display-3 fw-extrabold text-emerald" id="res-final-score">0</div>
+              <div class="small text-muted fw-bold">FINAL SCORE</div>
+            </div>
+
+            <div class="mb-4">
+              <span class="badge bg-ocean fs-6 px-4 py-2 rounded-pill" id="res-predicate">Predicate</span>
+            </div>
+
+            <!-- Correct & Wrong Stats -->
+            <div class="row g-3 mb-4">
+              <div class="col-6">
+                <div class="p-3 rounded-3 bg-soft-green border border-success">
+                  <h4 class="fw-bold text-success mb-0" id="res-correct">0</h4>
+                  <small class="text-dark">Correct Answers</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3 bg-danger-subtle border border-danger">
+                  <h4 class="fw-bold text-danger mb-0" id="res-wrong">0</h4>
+                  <small class="text-dark">Wrong Answers</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert bg-soft-blue text-dark-forest rounded-3 mb-4">
+              <i class="fa-solid fa-quote-left text-ocean me-2"></i>
+              <span id="res-motivation" class="fw-semibold">Keep up the great spirit!</span>
+            </div>
+
+            <button onclick="navigateTo('sec-reflection')" class="btn btn-emerald btn-lg rounded-pill px-5 fw-bold">
+              Complete Learning Reflection <i class="fa-solid fa-pen-to-square ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LEARNING REFLECTION & SUBMISSION -->
+    <section id="sec-reflection" class="app-section d-none fade-in">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+            <div class="text-center mb-4">
+              <span class="badge bg-soft-green text-emerald px-3 py-2 rounded-pill mb-2">SELF-REFLECTION</span>
+              <h2 class="fw-bold text-dark-forest">Learning Reflection</h2>
+              <p class="text-muted">Reflect on your learning journey before submitting your results to your teacher.</p>
+            </div>
+
+            <form id="reflection-form" onsubmit="submitAllData(event)">
+              <div class="mb-3">
+                <label class="form-label fw-bold">1. What did you learn today?</label>
+                <textarea id="ref-learned" class="form-control" rows="2" placeholder="Write what new knowledge or facts you discovered..." required></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-bold">2. What information was easy to find?</label>
+                <textarea id="ref-easy" class="form-control" rows="2" placeholder="e.g. Finding the habitat or physical size of Komodo dragons..." required></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-bold">3. What difficulties did you face?</label>
+                <textarea id="ref-difficulties" class="form-control" rows="2" placeholder="e.g. Understanding some scientific vocabulary..." required></textarea>
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-bold">4. How confident are you in understanding report texts?</label>
+                <select id="ref-confidence" class="form-select" required>
+                  <option value="" selected disabled>Select your confidence level...</option>
+                  <option value="Very Confident (Sangat Percaya Diri)">⭐⭐⭐⭐⭐ Very Confident - I can easily find detailed facts!</option>
+                  <option value="Confident (Percaya Diri)">⭐⭐⭐⭐ Confident - I understand most parts well.</option>
+                  <option value="Somewhat Confident (Cukup Percaya Diri)">⭐⭐⭐ Somewhat Confident - I need a little more practice.</option>
+                  <option value="Need Help (Butuh Bimbingan)">⭐⭐ Need Help - I still find it challenging.</option>
+                </select>
+              </div>
+
+              <!-- Submission Status Alert -->
+              <div id="submit-status-alert" class="alert d-none rounded-3 mb-3"></div>
+
+              <div class="d-flex justify-content-between align-items-center">
+                <button type="button" onclick="navigateTo('sec-score')" class="btn btn-outline-secondary rounded-pill px-4">
+                  <i class="fa-solid fa-arrow-left me-1"></i> Back
+                </button>
+                <button type="submit" id="btn-submit-final" class="btn btn-emerald btn-lg rounded-pill px-5 fw-bold shadow">
+                  <i class="fa-solid fa-paper-plane me-2"></i> Submit Results to Teacher
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-4 text-muted small border-top bg-white mt-5">
+    <p class="mb-0">© 2026 Report Text Explorer • English Interactive Learning Media for Grade IX SMP Islam Terpadu</p>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom App JS -->
+  <script src="script.js"></script>
+</body>
+</html>
